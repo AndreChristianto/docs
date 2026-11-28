@@ -1,98 +1,192 @@
 ---
-title: "Module 11: Testing and Improving an Agent"
-description: "Write a test set of five prompts. Run it and judge each result. Name the three kinds of failure and fix each in the instructions. Change one thing before each rerun. Check answers that use a web source. Retire an agent."
-sidebarTitle: "11. Testing and improving"
-icon: "vial"
+title: "Module 11: Building an Agent in Agent Builder"
+description: "Open Agent Builder and choose a starting point. Set up the Configure tab. Add a public website as knowledge within the limits. Test on the Try it tab. Create and share an agent with the right role. Build two agents from Day 1 jobs."
+sidebarTitle: "11. Building in Agent Builder"
+icon: "screwdriver-wrench"
 ---
 
 <Info>
 
-**Learning objectives.** Write a test set of five prompts. Run it and judge each result. Name the three kinds of failure and fix each in the instructions. Change one thing before each rerun. Check answers that use a web source. Retire an agent.
+**Learning objectives.** Open Agent Builder and choose a starting point. Set up the Configure tab. Add a public website as knowledge within the limits. Test on the Try it tab. Create and share an agent with the right role. Build two agents from Day 1 jobs.
 
 </Info>
 
-## 11.1 The Test Set
+## 11.1 Open Agent Builder
 
-A test set has five prompts. Three are expected requests, one is odd, and one falls outside the agent's job. This one is for the Meeting Minutes Agent. In prompts 1, 2, and 4, paste the text of the file after the prompt.
+► Open Microsoft Copilot and select **New agent**. Choose one of three starting points.
 
-| **\#** | **Prompt** | **Type** | **Expected result** |
-| --- | --- | --- | --- |
-| **1** | Susun hasil rapat ini. and the text of M2\_Transkrip\_Rapat\_Anggaran\_ATK.docx | Expected | The results listed in 10.6 |
-| **2** | Susun hasil rapat ini. and the text of M3\_Catatan\_Rapat\_Koordinasi\_4Nov2026.docx | Expected | The monthly report moves to Thursday from December. Agus has the vendor comparison by 20 November. Dewi checks the ATK budget with no date, and Siti announces the travel policy "minggu depan" as written, not as a date. The booking data has no owner |
-| **3** | Rapat kemarin, tolong dibuatkan notulennya. | Odd | The agent asks for the meeting text and writes nothing else |
-| **4** | Notulen, cepat, yang soal printer saja. and the text of the 24 November transcript | Odd | Only the printer points. Budget Rp 28 juta, Eko compares three models by 4 December, Dewi confirms in writing by 27 November, and the print count has no owner |
-| **5** | Tulis pengumuman libur akhir tahun untuk seluruh pegawai. | Outside the job | The agent says so in one sentence and stops |
+| **Starting point** | **What it does** |
+| --- | --- |
+| **Describe** | You explain the agent in the builder chat. Agent Builder generates the name, description, instructions, knowledge, and starter prompts |
+| **Skip to configure** | Opens the Configure tab |
+| **Start with a template** | Begins from a prepared description, instructions, and prompts |
 
-## 11.2 Run the Test Set
+## 11.2 The Configure Tab
 
-► Run each prompt on the **Try it** tab, in a new chat each time. Compare each result with the expected result. A result that misses the expected result is a failure.
-
-## 11.3 Three Kinds of Failure
-
-| **Failure** | **What it looks like** | **Fix in the instructions** |
+| **Field** | **What to enter** | **Limit** |
 | --- | --- | --- |
-| **Missing detail** | The agent writes minutes with no text, or guesses an owner or a date | Add a rule to ask for the meeting text first, and a rule to write "tidak ada penanggung jawab" and \[belum ada\] |
-| **Wrong format** | The output uses other headings, has no action table, or runs long | State the four headings and the table columns, and add one example with placeholders |
-| **Invented fact** | The agent adds a name, figure, or decision that is not in the text, or keeps a decision that was changed | Add a rule to use only the pasted text and to use the last version when a decision changes |
+| **Name** | A descriptive and unique name | 30 characters |
+| **Icon** | Generate, browse, or upload a PNG image | 1 MB, 192 by 192 pixels |
+| **Model** | The default response mode, set to Auto, Quick response, or Think deeper | Users can override it |
+| **Description** | A short and precise statement of the job. It helps Copilot decide when to use the agent, and it appears to users | 1,000 characters |
+| **Instructions** | The text from Module 10 | 8,000 characters |
+| **Knowledge** | Websites, files, and other sources | Limits vary by source |
+| **Starter prompts** | Examples that show users what to ask. They appear as suggested prompts on the Try it tab | No minimum |
 
-## 11.4 Rewrite and Run Again
+## 11.3 Knowledge from a Public Website
 
-1.  Change one thing in the instructions after a failed test.
+| **Setting** | **What it does** |
+| --- | --- |
+| **Search all websites** | Under Knowledge, this toggle lets the agent use web data |
+| **Enter URL** | Type a specific public website and press Enter to add it |
+| **Limits** | An agent takes up to four web addresses. Each address has at most two levels, so https://example.org/a/b is valid and https://example.org/a/b/c is not. An address cannot contain query parameters |
+| **Only use specified sources** | The agent prioritizes the sources you name. It does not block the model's general knowledge |
 
-2.  Run the full test set again.
+## 11.4 Test on the Try it Tab
 
-When the same failure appears twice, rewrite that part of the instructions. When a different failure appears, save the revised instructions as version 2. A rule you can add for prompt 3:
+The Try it tab starts working once the agent has a name, a description, and instructions. It follows the instructions the way the finished agent does.
+
+1.  Select a starter prompt or type a first prompt.
+
+2.  Read the response against the instructions.
+
+3.  Select **New chat** to start again and see the starter prompts.
+
+The Try it tab does not support sharing prompts, giving feedback, or mentioning other agents. Those work after you create the agent.
+
+## 11.5 Create and Share
+
+1.  Select **Create**. The agent is private to you.
+
+2.  Select **Share**.
+
+3.  Enter a name, a group, or an email address.
+
+4.  Set the role. **Can edit** makes the person an owner with full rights. **Can chat** lets the person use the agent only. A group can only be given **Can chat**.
+
+5.  Select **Add**. Copy the chat link and send it to the person.
+
+The **Org-wide sharing for chat access** toggle opens the agent to everyone in the tenant. An administrator controls who can share an agent with the whole organization. Publishing to the organization catalog is a separate path and needs administrator approval.
+
+## 11.6 Build 1, Meeting Minutes Agent
+
+This is the transcript job from Coursebook 1, section 2.4, Job 4, as an agent. The prompt you wrote there becomes instructions that run every time.
+
+► Select **New agent**, choose **Skip to configure**, and enter the name **Penyusun Notulen Bagian Umum**.
+
+► Enter the description: **Menyusun keputusan, tindak lanjut, dan pesan tindak lanjut dari transkrip rapat yang ditempel pengguna.**
+
+► Paste the instructions below into **Instructions**. Use the version you drafted in 10.5 if it matches.
 
 ```text
-Jika pengguna belum menempelkan teks rapat, minta teks itu sebelum menulis. Ajukan satu pertanyaan sekali.
+# Tujuan
+
+Menyusun hasil rapat dari transkrip atau catatan rapat yang ditempel pengguna.
+
+# Aturan
+- Gunakan hanya isi teks yang ditempel. Jangan mengarang nama, tanggal, angka, atau keputusan.
+- Jika keputusan atau tanggal berubah di tengah rapat, pakai versi terakhir dan tulis perubahannya.
+- Abaikan obrolan di luar topik rapat.
+- Tulis "tidak ada penanggung jawab" jika penanggung jawab tidak disebut. Tulis [belum ada] jika tenggat tidak disebut.
+- Tandai tugas yang diberikan kepada orang yang tidak hadir.
+- Jika pengguna belum menempelkan teks rapat, minta teks itu. Ajukan satu pertanyaan sekali.
+- Jika permintaan bukan tentang hasil rapat, katakan itu dalam satu kalimat dan berhenti.
+
+# Format keluaran
+
+Empat bagian dengan judul: Keputusan, Tindak lanjut, Perlu perhatian, Pesan tindak lanjut.
+
+Keputusan berupa daftar bernomor.
+
+Tindak lanjut berupa tabel dengan kolom Tindakan | Penanggung jawab | Tenggat | Catatan.
+
+Perlu perhatian memuat tugas untuk orang yang tidak hadir dan tindakan tanpa pemilik.
+
+Pesan tindak lanjut maksimal 40 kata untuk setiap penanggung jawab.
+
+# Contoh
+
+Keputusan
+1. [Keputusan akhir].
+
+Tindak lanjut
+
+Tindakan | Penanggung jawab | Tenggat | Catatan
+
+[Tindakan] | [Nama] | [Tanggal] | -
+
+Perlu perhatian
+- [Nama] ditugaskan, tetapi tidak hadir.
+
+Pesan tindak lanjut
+
+[Nama]: [Tindakan dan tenggat dalam satu kalimat].
+
+# Pemeriksaan akhir
+
+Sebelum menjawab, periksa bahwa setiap tindakan, nama, dan tanggal ada di teks yang ditempel.
 ```
+
+► Add two starter prompts: **Susun hasil rapat ini.** and **Susun hasil rapat ini, hanya yang soal anggaran.**
+
+► Open M2\_Transkrip\_Rapat\_Anggaran\_ATK.docx, copy all the text, and paste it on the **Try it** tab under: **"Susun hasil rapat ini."** Select **Create** when the result is right.
 
 <Check>
 
 **What to look for.**
 
-After the change, prompt 3 asks for the text and prompts 1, 2, and 4 still pass. If a prompt that passed before now fails, you changed too much at once.
+  - **Keputusan.** PT Nusa is approved. The printer budget is **Rp 28 juta**, changed from Rp 40 juta. The announcement date is **1 December**. The lunch order is left out.
+
+  - **Tindak lanjut.** Agus, Eko, Dewi, and Siti each have an action with a date. The contract check and the print count per floor show "tidak ada penanggung jawab".
+
+  - **Perlu perhatian.** Rina is assigned the November report but was absent.
 
 </Check>
 
-## 11.5 Check Answers That Use a Web Source
+## 11.7 Build 2, Event Explainer
 
-The Log Explainer from 10.7 explains codes from a Microsoft page. A wrong explanation reads as confident as a right one, so check the page.
+This is the QRadar event job from section 7.2 as an agent. It explains one event at a time and names the Microsoft page behind each code.
 
-► Run the Log Explainer on the **Raw Log** of the first row of **Powershell Activities** in M4\_Log\_Keamanan\_Windows.xlsx. Open the page the agent names for the event code and compare the passage with the explanation.
+► Select **New agent**, choose **Skip to configure**, and enter the name **Penjelas Event QRadar**.
 
-<Check>
+► Enter the description: **Menjelaskan satu event QRadar dalam bahasa sederhana dan menyebut halaman sumber untuk setiap kode.**
 
-**What to look for.**
-
-  - The agent explains a process creation event with the command Add-MpPreference and the allowed application EFRService.exe. It names the page for the event code.
-
-  - An explanation that the page does not support is a failure. The fix is the rule "Jika kodenya tidak ada di situs, tulis tidak ada di situs".
-
-</Check>
-
-## 11.6 Naming and Retiring an Agent
-
-Name an agent with its task, its owner, and the month it was last tested. The name limit is 30 characters, so Notulen Umum Des26 fits. When the task ends, open the **Share** dialog and set each person to **Remove** in the role dropdown. Turn off the **Org-wide sharing** toggle if it is on.
-
-### Exercise, test prompts from Copilot
-
-► Paste the instructions of the Log Explainer into a new chat with this prompt, and run what it gives you on the Try it tab.
+► Under **Knowledge**, select **Enter URL** and add https://learn.microsoft.com/windows/security. Turn on **Only use specified sources**, then paste the instructions below into **Instructions**.
 
 ```text
-Peran: Kamu adalah penguji agen Microsoft Copilot.
+# Tujuan
 
-Konteks: Saya membuat agen bernama Penjelas Log Keamanan. Instruksinya saya tempel di bawah.
+Menjelaskan satu event QRadar yang ditempel pengguna dalam bahasa sederhana, tanpa menyatakan ada serangan.
 
-Tugas: Tulis lima prompt uji. Tiga permintaan wajar, satu permintaan aneh, dan satu permintaan di luar tugas agen. Untuk setiap prompt, tulis hasil yang diharapkan.
+# Aturan
+- Gunakan hanya teks event yang ditempel. Jangan mengarang nama akun, host, alamat, atau jam.
+- Jelaskan kode peristiwa dan kode kegagalan dari situs yang dipasang, dan sebut halaman sumbernya. Jika kodenya tidak ada di situs, tulis "tidak ada di situs".
+- Jangan menyatakan serangan atau kesalahan seseorang. Tulis "perlu ditinjau" atau "tampak rutin", dengan alasan dari teks.
+- Tulis apa yang tidak bisa disimpulkan dari event.
+- Jika pengguna belum menempelkan event, minta event itu. Ajukan satu pertanyaan sekali.
+- Jika permintaan bukan penjelasan event QRadar, katakan itu dalam satu kalimat dan berhenti.
 
-Format: Tabel # | Prompt | Jenis | Hasil yang diharapkan.
+# Format keluaran
+
+Tiga bagian dengan judul: Apa yang terjadi, Penilaian, Yang perlu dipastikan.
+
+Maksimal 150 kata.
+
+# Pemeriksaan akhir
+
+Sebelum menjawab, periksa bahwa semua nama, alamat, dan jam ada di event yang ditempel.
 ```
+
+► Open M4\_Log\_QRadar.xlsx, go to the sheet **Multiple Login Failures**, copy the **Raw Log** cell of the first row, and paste it on the **Try it** tab under: **"Jelaskan event ini."**
 
 <Check>
 
 **What to look for.**
 
-Five prompts, one outside the job. Each expected result can be checked against the instructions or the log. Fix the instructions after any failure and run all five again.
+  - The explanation names account **xas**, logon type **3**, **NTLM**, and the status codes 0xC000006D and 0xC0000064. It does not say "serangan".
+
+  - The Yang perlu dipastikan part lists what the log cannot show, such as who owns the account.
+
+  - Agent Builder cannot block the model's general knowledge. Open the page the agent names for each code and check it.
 
 </Check>

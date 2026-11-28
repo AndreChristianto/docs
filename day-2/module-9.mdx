@@ -1,132 +1,132 @@
 ---
-title: "Module 9: Designing an Agent"
-description: "Choose a task that fits an agent with three tests. Plan an agent with an agent card. Write instructions with six parts. Decide what the agent reads and what it declines. Keep restricted data out."
-sidebarTitle: "9. Designing an agent"
-icon: "pencil-ruler"
+title: "Module 9: Working with Prebuilt Agents"
+description: "Run one task in each Microsoft coach. Explain what a coach adds to a plain chat. Check what an agent can read before you give it a task."
+sidebarTitle: "9. Prebuilt agents"
+icon: "people-group"
 ---
 
 <Info>
 
-**Learning objectives.** Choose a task that fits an agent with three tests. Plan an agent with an agent card. Write instructions with six parts. Decide what the agent reads and what it declines. Keep restricted data out.
+**Learning objectives.** Run one task in each Microsoft coach. Explain what a coach adds to a plain chat. Check what an agent can read before you give it a task.
 
 </Info>
 
-## 9.1 Choosing the Task
+## 9.1 The Coaches
 
-An agent fits a task that passes three tests.
+| **Coach** | **What it does** | **Task in this module** |
+| --- | --- | --- |
+| **Writing Coach** | Gives feedback on clarity, coherence, grammar, and tone. Adjusts tone and tailors text to an audience | Rewrite an internal announcement |
+| **Idea Coach** | Guides brainstorming through questions and helps organize and prioritize ideas | Generate and narrow options for a process improvement |
+| **Prompt Coach** | Helps create, analyze, and correct prompts, and checks them against Responsible AI guidelines | Send a vague request and read how the coach restructures it |
+| **Career Coach** | Builds development plans and analyzes skill gaps | Plan a development goal |
+| **Learning Coach** | Breaks a topic into simple, intermediate, and detailed summaries and builds learning plans | Build a study plan for an unfamiliar topic |
 
-| **Test** | **Question** |
-| --- | --- |
-| **Repeats** | Does the task happen every week? |
-| **Same steps** | Does it follow the same steps each time? |
-| **Clear output** | Does it end in one clear output? |
-
-Meeting minutes, a contract read, and a log explanation pass all three. A one-time analysis fails the first test, so a plain prompt is enough.
-
-## 9.2 The Agent Card
-
-The agent card is a one-page plan. Write it before you open Agent Builder.
-
-| **Field** | **Meeting Minutes Agent example** |
-| --- | --- |
-| **Job** | Turn a pasted meeting transcript into decisions and actions |
-| **Audience** | The Manager and the staff responsible for the actions |
-| **Inputs** | The transcript text |
-| **Output** | Decisions, an action table with owner and deadline, points that need attention, and a follow-up message for each owner |
-| **Knowledge** | Instructions with one fictional example |
-| **Declines** | Any request that is not about a meeting |
-
-## 9.3 The Anatomy of Instructions
-
-Instructions have six parts.
-
-| **Part** | **What it states** |
-| --- | --- |
-| **Role** | Who the agent is |
-| **Task** | What the agent produces |
-| **Tone** | How the agent writes |
-| **Format** | The structure and length of each output |
-| **Rules** | What the agent always does and what it refuses |
-| **Example** | One finished output |
-
-Microsoft Learn recommends these practices for declarative agent instructions.
-
-  - State what the agent does, not what to avoid.
-
-  - Use precise verbs such as ask, search, send, check, and use.
-
-  - Write one action per step.
-
-  - State the tone, the length, and the output format.
-
-  - Structure the text with headings and bullets in Markdown.
-
-  - Give an example, and more than one for complex tasks.
-
-  - End with a self-check step.
-
-Agent Builder limits the name to 30 characters, the description to 1,000 characters, and the instructions to 8,000 characters.
-
-## 9.4 Knowledge, Declines, and What Stays Out
-
-  - **Knowledge.** Name each source. A public website needs a web address with no more than two levels and no query parameters.
-
-  - **Declines.** Write one rule that tells the agent to say so and stop when a request falls outside the job.
-
-Keep financial figures, employee records, supplier contracts, and operational plans out of instructions and knowledge. Files uploaded into an agent are visible through the agent to everyone who has access to it. Use a fictional example with placeholders in the instructions.
-
-## 9.5 Let Copilot Draft the Instructions
-
-Copilot writes a first version of the instructions from your agent card. You read it, cut what you did not ask for, and test it in Module 10.
+## 9.2 Writing Coach
 
 ### Lazy prompt
 
-► Start a new chat and send: **"Buatkan instruksi untuk agen notulen rapat."**
+► In the Agent Store, open **Writing Coach**, select **Add** if needed, and send: **"Perbaiki pengumuman ini."** followed by the text below.
+
+```text
+Diberitahukan kepada seluruh pegawai bahwa kuitansi perjalanan dinas sekarang harus dikumpulkan paling lambat 7 hari setelah pulang, tolong diperhatikan ya karena kalau telat nanti dibayarnya bulan depan. Aturan ini berlaku mulai 1 Desember 2026.
+```
 
 ### Worked example
 
-► Start a new chat and send:
+► In the same chat, send:
 
 ```text
-Peran: Kamu adalah perancang agen Microsoft Copilot.
+Peran: Kamu adalah editor komunikasi internal.
 
-Konteks: Saya membuat agen untuk bagian umum. Pekerjaan agen: menyusun hasil rapat dari transkrip yang ditempel pengguna. Keluaran: keputusan akhir, tabel tindakan dengan penanggung jawab dan tenggat, hal yang perlu perhatian, dan pesan tindak lanjut. Jika keputusan berubah di tengah rapat, agen memakai versi terakhir. Agen menolak permintaan yang bukan tentang rapat.
+Konteks: Teks di atas adalah pengumuman untuk seluruh pegawai PT Cakra Mandiri.
 
-Tugas: Tulis instruksi agen dalam bahasa Indonesia.
+Tugas: Tulis ulang dengan nada formal dan ramah. Jangan ubah fakta.
 
-Format: Judul Markdown: # Tujuan, # Aturan, # Format keluaran, # Contoh, # Pemeriksaan akhir. Gunakan kata kerja yang tepat dan satu tindakan per baris. Untuk contoh, tulis satu hasil rapat fiktif dengan tanda kurung siku sebagai pengganti isi.
+Format: Kurang dari 120 kata. Satu paragraf pembuka dan tiga poin.
 ```
 
 <Check>
 
 **What to look for.**
 
-  - Five headings in the order given. Each rule is one action.
+  - **7 days**, **1 December 2026**, and the late-payment consequence all remain.
 
-  - Cut anything you did not ask for, such as sending the minutes by email. Agent Builder does not author actions for external systems.
-
-  - The example uses placeholders and no actual name or figure.
+  - The coach gives feedback on clarity and tone along with the rewrite.
 
 </Check>
 
-### Exercise, an agent card for a task of yours
+## 9.3 Idea Coach
 
-► Pick one repeat task from your work and send the prompt below. Replace the text in brackets.
+► Open **Idea Coach** and send:
 
 ```text
-Peran: Kamu adalah perancang agen Microsoft Copilot.
+Peran: Kamu adalah fasilitator ide.
 
-Konteks: Tugas saya: [tugas rutin dari pekerjaan Anda]. Sebuah tugas cocok untuk agen jika berulang, langkahnya sama, dan hasilnya satu keluaran yang jelas.
+Konteks: Pengajuan pembelian internal di PT Cakra Mandiri membutuhkan waktu lama untuk disetujui.
 
-Tugas: Nilai apakah tugas ini lulus tiga uji itu. Jika lulus, susun kartu agen. Jika tidak, katakan uji mana yang gagal.
+Tugas: Bantu saya menghasilkan ide untuk mempersingkat waktu persetujuan, lalu bantu saya mempersempit daftar menjadi tiga.
 
-Format: Tabel Field | Isi dengan baris Nama, Pekerjaan, Pembaca, Masukan, Keluaran, Pengetahuan, dan Menolak. Setiap isi satu baris.
+Format: Ajukan pertanyaan satu per satu. Akhiri dengan tiga ide dan satu alasan untuk masing-masing.
 ```
 
 <Check>
 
 **What to look for.**
 
-Every field holds one line. The Menolak field names a request the agent refuses, not a topic it likes.
+The coach asks questions before it lists ideas. It ends with three ideas that you can name and rank.
 
 </Check>
+
+## 9.4 Prompt Coach
+
+### Lazy prompt
+
+► Open **Prompt Coach** and send: **"Buat presentasi tentang kebijakan baru."**
+
+<Check>
+
+**What to look for.**
+
+The coach asks questions before it rewrites the prompt. The questions map to Peran, Konteks, Tugas, and Format. Send the improved prompt in Copilot Chat to see the difference.
+
+</Check>
+
+## 9.5 Career Coach and Learning Coach
+
+► Open **Career Coach** and send:
+
+```text
+Peran: Kamu adalah pelatih karier.
+
+Konteks: Saya koordinator administrasi. Tujuan saya memimpin tim bagian umum dalam dua tahun.
+
+Tugas: Susun rencana pengembangan dan daftar kesenjangan keterampilan saya.
+
+Format: Tabel dengan kolom Keterampilan | Kondisi sekarang | Langkah pengembangan.
+```
+
+► Open **Learning Coach** and send:
+
+```text
+Peran: Kamu adalah pelatih belajar.
+
+Konteks: Saya belum pernah memakai Excel untuk analisis data.
+
+Tugas: Berikan ringkasan sederhana tentang dasar analisis data di Excel, lalu susun rencana belajar empat minggu.
+
+Format: Ringkasan tiga kalimat, lalu tabel Minggu | Topik | Latihan.
+```
+
+<Check>
+
+**What to look for.**
+
+Each response follows the format you asked for. The development plan lists gaps you can discuss with your manager. The study plan has four rows.
+
+</Check>
+
+## 9.6 What a Coach Adds, and What It Can Read
+
+A plain chat answers the first thing you type. A coach holds fixed instructions. It asks questions first, follows one method every time, and stays on its job. That is all an agent is, and Module 11 builds two.
+
+Open the details pane before you give an agent a task, and read its knowledge and permissions. Keep the data types from Module 6 out of the prompt. Those are employee records, supplier contracts, financial figures, and operational plans.
