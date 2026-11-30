@@ -15,6 +15,10 @@ icon: "magnifying-glass-chart"
 
 A security analyst reads QRadar events and offenses. An auditor reads policies, reports, and minutes against the clauses of a standard. Copilot reads, searches, compares, and summarizes. **The analyst decides what an offense is. The auditor decides what a clause needs.** Every prompt asks for evidence and open questions, not a verdict.
 
+<Frame caption="Two jobs, one rule: Copilot reads, a person decides.">
+  <img src="/images/siem-audit-jobs.png" alt="The security analyst runs three jobs in order, the auditor maps clauses to evidence, and Copilot reads, searches, compares, and summarizes for both." />
+</Frame>
+
 **SIEM.** QRadar groups related events from log sources into an **offense** and scores it with a **magnitude**. The three jobs run in order: offense correlation, event analysis, and attack timeline. In the workbook M4\_Log\_QRadar.xlsx, the first three sheets are masked events from the Log Activity page. The sheets **Offense** (six offenses) and **Log Mentah** (44 events, each with an Offense ID) are fictional and cover November 2026. With an export from a live QRadar, mask first.
 
 **Audit.** The file M4\_Bukti\_Audit\_SMKI.docx holds three fictional evidence documents of PT Cakra Mandiri: a log procedure, a monthly QRadar report, and management review minutes. The clauses are six controls of ISO/IEC 27001:2022 Annex A: 8.15 Logging, 8.16 Monitoring activities, 8.17 Clock synchronization, 5.25 Assessment and decision on information security events, 5.26 Response to information security incidents, and 5.28 Collection of evidence.
