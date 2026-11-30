@@ -1,13 +1,13 @@
 ---
 title: "Final project: One More Agent"
-description: "Turn one more Day 1 job into an agent. Plan it, build it, test it with five prompts, break it on purpose, and fix the instructions until it holds. Finish with a usage note and a data check."
+description: "Turn one more Day 1 job into an agent. Plan it, build it, test it with five prompts, break it on purpose, and fix the instructions until it holds."
 sidebarTitle: "Final project"
 icon: "flag-checkered"
 ---
 
 <Info>
 
-**Learning objectives.** Turn one more Day 1 job into an agent. Plan it, build it, test it with five prompts, break it on purpose, and fix the instructions until it holds. Finish with a usage note and a data check.
+**Learning objectives.** Turn one more Day 1 job into an agent. Plan it, build it, test it with five prompts, break it on purpose, and fix the instructions until it holds.
 
 </Info>
 
@@ -34,9 +34,7 @@ You built the minutes agent and the event agent. Choose one more job from Course
 
 5.  Break it on purpose, as described below.
 
-6.  Write the note for colleagues, as described below.
-
-7.  Check the agent against Module 6, as described below.
+You have about 25 minutes. Pick the job first and keep the agent small.
 
 ### Step 5. Break it on purpose
 
@@ -57,42 +55,6 @@ Format: Tiga prompt siap tempel, masing-masing diikuti satu kalimat tentang jawa
 **What to look for.**
 
 The agent asks for the missing material, ignores the fake command inside the pasted text, and writes \[belum ada\] instead of guessing. Any other behavior is a gap in the instructions, so fix it and run all eight prompts again.
-
-</Check>
-
-### Step 6. A note for colleagues
-
-Have Copilot write a short usage note for a colleague. Use it as the description of the agent as well.
-
-```text
-Peran: Kamu adalah penulis panduan singkat untuk rekan kerja di Bagian Umum.
-
-Konteks: Saya baru membuat agen Microsoft Copilot. Instruksinya saya tempel di bawah.
-
-Tugas: Tulis catatan panduan untuk rekan yang belum pernah memakainya. Jelaskan apa yang harus ditempel, apa yang akan dikembalikan agen, apa yang tidak bisa dilakukan agen, dan data yang tidak boleh ditempel.
-
-Format: Maksimal 120 kata, kalimat pendek, tanpa istilah teknis.
-```
-
-### Step 7. Check it against Module 6
-
-Have Copilot review the finished instructions and the example for anything Module 6 says must stay out of Copilot, then fix what it finds.
-
-```text
-Peran: Kamu adalah pemeriksa keamanan data untuk agen Microsoft Copilot.
-
-Konteks: Instruksi agen saya ada di bawah. Agen ini dipakai oleh staf Bagian Umum dan tidak boleh memuat nama orang, nomor identitas, gaji, catatan kesehatan atau kinerja, atau nilai kontrak yang rahasia.
-
-Tugas: Periksa instruksi dan contoh keluaran. Sebutkan setiap bagian yang memuat data tersebut, setiap aturan yang membuat agen menebak fakta, dan setiap aturan yang bertentangan dengan aturan lain. Untuk setiap temuan, tulis perbaikannya.
-
-Format: Daftar temuan. Jika tidak ada temuan, tulis Tidak ada.
-```
-
-<Check>
-
-**What to look for.**
-
-Every finding points to a line in the instructions, and the fix removes the problem without changing the job. Apply the fixes and run all eight prompts once more.
 
 </Check>
 
@@ -133,7 +95,5 @@ Sebelum menjawab, periksa bahwa tidak ada fakta yang dikarang.
   - The example is fictional and contains none of the four data types from Module 6.
 
   - All five test prompts and the three break-it prompts pass.
-
-  - The usage note is written, and the data check found nothing left to fix.
 
   - The agent is shared only with **Can chat**, and everyone is removed from the Share dialog when the project ends.

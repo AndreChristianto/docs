@@ -57,9 +57,9 @@ After the change, prompt 3 asks for the text and prompts 1, 2, and 4 still pass.
 
 ## 12.5 Check Answers That Use a Web Source
 
-The Event Explainer from 11.7 explains codes from a Microsoft page. A wrong explanation reads as confident as a right one, so check the page.
+The Event Explainer from 11.9 explains codes from a Microsoft page and a guide. A wrong explanation reads as confident as a right one, so check the page.
 
-► Run the Event Explainer on the **Raw Log** of the first row of **Powershell Activities** in M4\_Log\_QRadar.xlsx. Open the page the agent names for the event code and compare the passage with the explanation.
+► Run the Event Explainer on the **Raw Log** of the first row of **Powershell Activities** in M4\_Log\_QRadar.xlsx. Open the source the agent names for the event code and compare the passage with the explanation.
 
 <Check>
 
@@ -67,7 +67,7 @@ The Event Explainer from 11.7 explains codes from a Microsoft page. A wrong expl
 
   - The agent explains a process creation event with the command Add-MpPreference and the allowed application EFRService.exe. It names the page for the event code.
 
-  - An explanation that the page does not support is a failure. The fix is the rule "Jika kodenya tidak ada di situs, tulis tidak ada di situs".
+  - An explanation that the page does not support is a failure. The fix is the rule "Jika kodenya tidak ada di sumber, tulis tidak ada di sumber".
 
 </Check>
 

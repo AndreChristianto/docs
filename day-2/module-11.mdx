@@ -1,13 +1,13 @@
 ---
 title: "Module 11: Building an Agent in Agent Builder"
-description: "Open Agent Builder and choose a starting point. Set up the Configure tab. Add a public website as knowledge within the limits. Test on the Try it tab. Create and share an agent with the right role. Build two agents from Day 1 jobs."
+description: "Open Agent Builder and choose a starting point. Set up the Configure tab. Add a public website and uploaded files as knowledge within the limits. Test on the Try it tab. Create and share an agent with the right role. Build the Meeting Minutes Agent in one pass. Build the Event Explainer in three passes, with instructions, then knowledge, then a skill. Choose between instructions, knowledge, and a skill."
 sidebarTitle: "11. Building in Agent Builder"
 icon: "screwdriver-wrench"
 ---
 
 <Info>
 
-**Learning objectives.** Open Agent Builder and choose a starting point. Set up the Configure tab. Add a public website as knowledge within the limits. Test on the Try it tab. Create and share an agent with the right role. Build two agents from Day 1 jobs.
+**Learning objectives.** Open Agent Builder and choose a starting point. Set up the Configure tab. Add a public website and uploaded files as knowledge within the limits. Test on the Try it tab. Create and share an agent with the right role. Build the Meeting Minutes Agent in one pass. Build the Event Explainer in three passes, with instructions, then knowledge, then a skill. Choose between instructions, knowledge, and a skill.
 
 </Info>
 
@@ -33,14 +33,17 @@ icon: "screwdriver-wrench"
 | **Knowledge** | Websites, files, and other sources | Limits vary by source |
 | **Starter prompts** | Examples that show users what to ask. They appear as suggested prompts on the Try it tab | No minimum |
 
-## 11.3 Knowledge from a Public Website
+## 11.3 Knowledge: Websites and Files
 
 | **Setting** | **What it does** |
 | --- | --- |
 | **Search all websites** | Under Knowledge, this toggle lets the agent use web data |
-| **Enter URL** | Type a specific public website and press Enter to add it |
-| **Limits** | An agent takes up to four web addresses. Each address has at most two levels, so https://example.org/a/b is valid and https://example.org/a/b/c is not. An address cannot contain query parameters |
+| **Enter URL** | Type a specific public website and press Enter to add it. An agent takes up to four web addresses. Each address has at most two levels, so https://example.org/a/b is valid and https://example.org/a/b/c is not. An address cannot contain query parameters |
 | **Only use specified sources** | The agent prioritizes the sources you name. It does not block the model's general knowledge |
+| **Uploaded files** | Drag a file onto the Configure tab, or select the arrow icon. Up to 20 files from your device, in Word, PowerPoint, Excel, PDF, or text format. A folder is not supported. Files appear under **Uploaded files** |
+| **SharePoint and OneDrive** | Add up to 100 SharePoint files and 50 OneDrive files. The agent follows the permissions and sensitivity labels of each file |
+
+Anyone who can use the agent can see answers based on an uploaded file, so upload only content meant for every user. A password-protected file cannot be used. An Excel file works best with its data on one sheet.
 
 ## 11.4 Test on the Try it Tab
 
@@ -72,7 +75,7 @@ The **Org-wide sharing for chat access** toggle opens the agent to everyone in t
 
 This is the transcript job from Coursebook 1, section 2.4, Job 4, as an agent. The prompt you wrote there becomes instructions that run every time.
 
-► Select **New agent**, choose **Skip to configure**, and enter the name **Penyusun Notulen Bagian Umum**.
+► Select **New agent**, choose **Skip to configure**, and enter the name **Notulen Rapat Umum**.
 
 ► Enter the description: **Menyusun keputusan, tindak lanjut, dan pesan tindak lanjut dari transkrip rapat yang ditempel pengguna.**
 
@@ -143,15 +146,15 @@ Sebelum menjawab, periksa bahwa setiap tindakan, nama, dan tanggal ada di teks y
 
 </Check>
 
-## 11.7 Build 2, Event Explainer
+## 11.7 Build 2, Event Explainer, Pass 1: Instructions Only
 
-This is the QRadar event job from section 7.2 as an agent. It explains one event at a time and names the Microsoft page behind each code.
+This is the QRadar event job from section 7.2 as an agent. You build it in three passes and send the same event each time, so you see what each feature changes. Pass 1 uses instructions only.
 
 ► Select **New agent**, choose **Skip to configure**, and enter the name **Penjelas Event QRadar**.
 
-► Enter the description: **Menjelaskan satu event QRadar dalam bahasa sederhana dan menyebut halaman sumber untuk setiap kode.**
+► Enter the description: **Menjelaskan satu event QRadar dalam bahasa sederhana dan menyebut sumber untuk setiap kode.**
 
-► Under **Knowledge**, select **Enter URL** and add https://learn.microsoft.com/windows/security. Turn on **Only use specified sources**, then paste the instructions below into **Instructions**.
+► Paste the instructions below into **Instructions**.
 
 ```text
 # Tujuan
@@ -160,7 +163,7 @@ Menjelaskan satu event QRadar yang ditempel pengguna dalam bahasa sederhana, tan
 
 # Aturan
 - Gunakan hanya teks event yang ditempel. Jangan mengarang nama akun, host, alamat, atau jam.
-- Jelaskan kode peristiwa dan kode kegagalan dari situs yang dipasang, dan sebut halaman sumbernya. Jika kodenya tidak ada di situs, tulis "tidak ada di situs".
+- Jelaskan arti kode peristiwa dan kode kegagalan dalam bahasa sederhana.
 - Jangan menyatakan serangan atau kesalahan seseorang. Tulis "perlu ditinjau" atau "tampak rutin", dengan alasan dari teks.
 - Tulis apa yang tidak bisa disimpulkan dari event.
 - Jika pengguna belum menempelkan event, minta event itu. Ajukan satu pertanyaan sekali.
@@ -177,16 +180,119 @@ Maksimal 150 kata.
 Sebelum menjawab, periksa bahwa semua nama, alamat, dan jam ada di event yang ditempel.
 ```
 
-► Open M4\_Log\_QRadar.xlsx, go to the sheet **Multiple Login Failures**, copy the **Raw Log** cell of the first row, and paste it on the **Try it** tab under: **"Jelaskan event ini."**
+► Open M4\_Log\_QRadar.xlsx, go to the sheet **Multiple Login Failures**, copy the **Raw Log** cell of the first row, and paste it on the **Try it** tab under: **"Jelaskan event ini."** Keep the answer for Pass 2.
 
 <Check>
 
 **What to look for.**
 
-  - The explanation names account **xas**, logon type **3**, **NTLM**, and the status codes 0xC000006D and 0xC0000064. It does not say "serangan".
+  - The explanation names account **xas**, logon type **3**, and the status codes 0xC000006D and 0xC0000064. It does not say "serangan".
 
   - The Yang perlu dipastikan part lists what the log cannot show, such as who owns the account.
 
-  - Agent Builder cannot block the model's general knowledge. Open the page the agent names for each code and check it.
+  - The meaning of each code comes from the model's general knowledge, and nothing tells you where. Pass 2 fixes that.
 
 </Check>
+
+## 11.8 Pass 2: Add Knowledge
+
+Knowledge gives the agent a source to cite. This pass adds two. One is the public Microsoft page. The other is a short guide from the security team.
+
+► On **Configure**, under **Knowledge**, select **Enter URL** and add https://learn.microsoft.com/windows/security. Turn on **Only use specified sources**.
+
+► Drag M11\_Knowledge\_Panduan\_Kode\_Event.docx onto the Configure tab. It appears under **Uploaded files**. Wait until it is no longer gray.
+
+► Replace the instructions with the version below. Only the rule about codes changes.
+
+```text
+# Tujuan
+
+Menjelaskan satu event QRadar yang ditempel pengguna dalam bahasa sederhana, tanpa menyatakan ada serangan.
+
+# Aturan
+- Gunakan hanya teks event yang ditempel. Jangan mengarang nama akun, host, alamat, atau jam.
+- Jelaskan kode peristiwa dan kode kegagalan dari panduan kode event dan dari situs yang dipasang. Sebut sumbernya. Jika kodenya tidak ada di sana, tulis "tidak ada di sumber".
+- Jangan menyatakan serangan atau kesalahan seseorang. Tulis "perlu ditinjau" atau "tampak rutin", dengan alasan dari teks.
+- Tulis apa yang tidak bisa disimpulkan dari event.
+- Jika pengguna belum menempelkan event, minta event itu. Ajukan satu pertanyaan sekali.
+- Jika permintaan bukan penjelasan event QRadar, katakan itu dalam satu kalimat dan berhenti.
+
+# Format keluaran
+
+Tiga bagian dengan judul: Apa yang terjadi, Penilaian, Yang perlu dipastikan.
+
+Maksimal 150 kata.
+
+# Pemeriksaan akhir
+
+Sebelum menjawab, periksa bahwa semua nama, alamat, dan jam ada di event yang ditempel.
+```
+
+► Send the same event again under **"Jelaskan event ini."** and compare it with the Pass 1 answer.
+
+<Check>
+
+**What to look for.**
+
+  - Each code now names its source. 0xC0000064 reads "nama pengguna tidak ada" and logon type 3 reads "masuk lewat jaringan", both from the guide.
+
+  - Change the status code in the pasted event to 0xC000FFFF and send it. The agent writes "tidak ada di sumber" for that code. Agent Builder cannot block the model's general knowledge, so the rule in the instructions is what makes the agent say so.
+
+  - Anyone who can use the agent can see answers based on the guide. This guide is fictional reference text. Do not upload real logs or internal documents.
+
+</Check>
+
+## 11.9 Pass 3: Add a Skill
+
+Pass 2 works, but the instructions now hold two jobs, the rules and the way to write the answer. A skill takes the second job. A skill is a folder with a SKILL.md file, and the agent loads it only when the task needs it.
+
+| **File in the skill** | **What it holds** |
+| --- | --- |
+| **SKILL.md** | The name, a description that tells the agent when to use the skill, and the steps. Required |
+| **format\_keluaran.md** | The output format |
+| **skala\_penilaian.md** | The three words allowed for Penilaian |
+
+► On **Configure**, expand **Skills** and select **Add**. Upload M11\_Skill\_Format\_Penjelasan\_Event.zip. Upload the whole .zip, not SKILL.md alone.
+
+► Select the skill and read its name, description, and files. The description should say when to use it.
+
+► Replace the instructions with the shorter version below. The format and the self-check now live in the skill.
+
+```text
+# Tujuan
+
+Menjelaskan satu event QRadar yang ditempel pengguna dalam bahasa sederhana, tanpa menyatakan ada serangan.
+
+# Aturan
+- Gunakan hanya teks event yang ditempel. Jangan mengarang nama akun, host, alamat, atau jam.
+- Jelaskan kode peristiwa dan kode kegagalan dari panduan kode event dan dari situs yang dipasang. Sebut sumbernya. Jika kodenya tidak ada di sana, tulis "tidak ada di sumber".
+- Untuk menjelaskan sebuah event, gunakan skill format-penjelasan-event.
+- Jika pengguna belum menempelkan event, minta event itu. Ajukan satu pertanyaan sekali.
+- Jika permintaan bukan penjelasan event QRadar, katakan itu dalam satu kalimat dan berhenti.
+```
+
+► Send the same event again. Then send a second event, the **Raw Log** of the first row of **Powershell Activities**.
+
+<Check>
+
+**What to look for.**
+
+  - The answer has three headings and stays under 150 words. The Penilaian is one of the three words in skala\_penilaian.md.
+
+  - Send **"Jelaskan event ini."** with no event pasted. The agent asks for the event.
+
+  - If the format is ignored, the skill was not used. Name it in the prompt: **"Jelaskan event ini dengan skill format-penjelasan-event."**
+
+</Check>
+
+An agent takes up to 8 skills. A skill package is a .zip of at most 50 MB, with instructions under 20,000 characters. A script in a skill runs in a sandbox with no network access. A skill cannot be shared between agents, so upload it again for each agent.
+
+## 11.10 Instructions, Knowledge, or Skill?
+
+| **Put it in** | **When** | **In the Event Explainer** |
+| --- | --- | --- |
+| **Instructions** | A rule that applies to every request. The limit is 8,000 characters | Use only the pasted text. Decline other requests |
+| **Knowledge** | Facts the agent must look up and cite | The code guide and the Microsoft page |
+| **Skill** | A procedure with a fixed output, loaded when the task needs it | How to write the explanation and which words to use |
+
+Start with instructions. Move a part to knowledge when the agent needs facts it cannot know. Move a part to a skill when the instructions grow long or the output must look the same each time. The practice file names follow the same split. A file named Knowledge holds facts, and a file named Skill holds a procedure.
